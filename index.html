@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Pilates Atelier – Reformer Pilates in München</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* ── TOKENS ─ Concept 3: The Sanctuary ─────────────── */
+    :root {
+      --c-cream:      #FAF8F5;
+      --c-parchment:  #F3EDE3;
+      --c-linen:      #EDE5D8;
+      --c-sand:       #E4DAC8;
+      --c-ink:        #2B2520;
+      --c-ink-light:  #5A504A;
+      --c-stone:      #C9BAA8;
+      --c-gold:       #B09A7A;
+      --c-gold-light: #D4C4AC;
+      --c-sage:       #8A9E8C;
+      --f-display: 'Cormorant Garamond', Georgia, serif;
+      --f-body:    'DM Sans', system-ui, sans-serif;
+      --gutter: clamp(1.5rem, 5vw, 4rem);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; scroll-behavior: smooth; }
+    body { background: var(--c-cream); color: var(--c-ink); font-family: var(--f-body); font-weight: 300; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+
+    /* ── NAV ─────────────────────────────────────────────── */
+    .nav {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--c-cream); border-bottom: 1px solid var(--c-linen);
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0 var(--gutter); height: 68px;
+    }
+    .nav-logo { font-family: var(--f-display); font-size: 1.1rem; font-weight: 400; letter-spacing: 0.13em; text-transform: uppercase; }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a { font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--c-ink-light); transition: color 180ms; }
+    .nav-links a:hover, .nav-links a.active { color: var(--c-ink); }
+    .nav-cta { font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; padding: 0.55rem 1.4rem; border: 1px solid var(--c-ink); transition: background 220ms, color 220ms; }
+    .nav-cta:hover { background: var(--c-ink); color: var(--c-cream); }
+
+    /* ── HERO ────────────────────────────────────────────── */
+    .hero { display: grid; grid-template-columns: 1fr 1fr; min-height: calc(100vh - 68px); }
+    .hero-left { display: flex; flex-direction: column; justify-content: flex-end; padding: var(--gutter) var(--gutter) clamp(3rem, 7vw, 6rem); background: var(--c-cream); }
+    .eyebrow { font-size: 0.64rem; letter-spacing: 0.26em; text-transform: uppercase; color: var(--c-sage); margin-bottom: 1.4rem; }
+    .hero-left h1 { font-family: var(--f-display); font-size: clamp(3.2rem, 6.5vw, 6rem); font-weight: 300; line-height: 1.02; margin-bottom: 2rem; }
+    .hero-left h1 em { font-style: italic; color: var(--c-gold); }
+    .hero-lead { font-size: 0.95rem; color: var(--c-ink-light); max-width: 48ch; line-height: 1.85; margin-bottom: 2.5rem; }
+    .hero-actions { display: flex; gap: 1.2rem; align-items: center; flex-wrap: wrap; }
+    .btn-primary { font-size: 0.68rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; padding: 0.85rem 2rem; background: var(--c-ink); color: var(--c-cream); transition: background 220ms; display: inline-block; }
+    .btn-primary:hover { background: #1a110e; }
+    .btn-ghost { font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--c-ink-light); border-bottom: 1px solid var(--c-gold); padding-bottom: 2px; transition: color 180ms; }
+    .btn-ghost:hover { color: var(--c-gold); }
+    .hero-right { position: relative; overflow: hidden; background: var(--c-linen); }
+    .hero-right img { width: 100%; height: 100%; object-fit: cover; filter: saturate(0.88); }
+    .hero-stat { position: absolute; bottom: clamp(1.5rem, 4vw, 3rem); left: clamp(1.5rem, 4vw, 3rem); background: var(--c-cream); padding: 1.1rem 1.5rem; }
+    .hero-stat-num { font-family: var(--f-display); font-size: 2.4rem; font-weight: 300; line-height: 1; }
+    .hero-stat-label { font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--c-stone); margin-top: 0.3rem; }
+
+    /* ── MARQUEE ─────────────────────────────────────────── */
+    .marquee-strip { border-top: 1px solid var(--c-linen); border-bottom: 1px solid var(--c-linen); background: var(--c-parchment); overflow: hidden; padding: 1rem 0; }
+    .marquee-track { display: flex; gap: 4rem; white-space: nowrap; animation: marquee 30s linear infinite; }
+    .marquee-track span { font-size: 0.65rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--c-stone); flex-shrink: 0; }
+    .marquee-track span.dot { color: var(--c-gold); font-size: 0.5rem; align-self: center; }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* ── INTRO ───────────────────────────────────────────── */
+    .intro { display: grid; grid-template-columns: 1fr 1fr; }
+    .intro-left { padding: clamp(3.5rem, 7vw, 7rem) var(--gutter); }
+    .intro-left h2 { font-family: var(--f-display); font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 300; line-height: 1.15; margin-bottom: 1.8rem; }
+    .intro-left h2 em { font-style: italic; color: var(--c-gold); }
+    .intro-left p { font-size: 0.92rem; color: var(--c-ink-light); max-width: 50ch; line-height: 1.9; margin-bottom: 1.2rem; }
+    .intro-left p:last-of-type { margin-bottom: 2.2rem; }
+    .intro-right { background: var(--c-parchment); padding: clamp(3.5rem, 7vw, 7rem) var(--gutter); display: flex; flex-direction: column; justify-content: center; gap: 2.5rem; }
+    .intro-right blockquote { font-family: var(--f-display); font-size: clamp(1.2rem, 2.2vw, 1.6rem); font-style: italic; font-weight: 300; line-height: 1.5; }
+    .intro-right cite { display: block; font-family: var(--f-body); font-style: normal; font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--c-stone); margin-top: 0.8rem; }
+    .pillars { display: flex; flex-direction: column; gap: 1.2rem; }
+    .pillar { display: flex; gap: 1rem; align-items: flex-start; }
+    .pillar-num { font-family: var(--f-display); font-size: 1.5rem; font-weight: 300; color: var(--c-gold-light); line-height: 1; flex-shrink: 0; width: 2rem; }
+    .pillar-text strong { display: block; font-size: 0.7rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 0.25rem; }
+    .pillar-text p { font-size: 0.8rem; color: var(--c-ink-light); line-height: 1.6; }
+
+    /* ── CLASSES ─────────────────────────────────────────── */
+    .section { padding: clamp(4rem, 8vw, 8rem) var(--gutter); }
+    .section-header { display: flex; align-items: baseline; gap: 2rem; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+    .section-eyebrow { font-size: 0.64rem; letter-spacing: 0.26em; text-transform: uppercase; color: var(--c-sage); white-space: nowrap; }
+    .section-title { font-family: var(--f-display); font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 300; }
+    .section-line { flex: 1; height: 1px; background: var(--c-linen); }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5px; background: var(--c-linen); border: 1px solid var(--c-linen); }
+    .class-card { background: var(--c-cream); padding: clamp(1.8rem, 3vw, 2.5rem); display: flex; flex-direction: column; gap: 1rem; transition: background 220ms; }
+    .class-card:hover { background: var(--c-parchment); }
+    .class-tag { font-size: 0.6rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--c-sage); }
+    .class-card h3 { font-family: var(--f-display); font-size: clamp(1.3rem, 2.2vw, 1.7rem); font-weight: 300; line-height: 1.2; }
+    .class-card p { font-size: 0.82rem; color: var(--c-ink-light); line-height: 1.75; }
+    .class-meta { margin-top: auto; padding-top: 1.2rem; border-top: 1px solid var(--c-linen); display: flex; justify-content: space-between; align-items: center; }
+    .class-detail { font-size: 0.68rem; color: var(--c-stone); }
+    .class-link { font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase; border-bottom: 1px solid var(--c-gold); padding-bottom: 2px; transition: color 180ms; }
+    .class-link:hover { color: var(--c-gold); }
+
+    /* ── EDITORIAL BAND ──────────────────────────────────── */
+    .editorial { display: grid; grid-template-columns: 5fr 7fr; min-height: 560px; }
+    .editorial-left { background: var(--c-parchment); padding: clamp(3rem, 6vw, 6rem) var(--gutter); display: flex; flex-direction: column; justify-content: center; }
+    .editorial-left h2 { font-family: var(--f-display); font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 300; line-height: 1.1; margin-bottom: 1.6rem; }
+    .editorial-left h2 em { font-style: italic; color: var(--c-gold); }
+    .editorial-left p { font-size: 0.9rem; color: var(--c-ink-light); max-width: 46ch; line-height: 1.9; margin-bottom: 2rem; }
+    .editorial-right { overflow: hidden; }
+    .editorial-right img { width: 100%; height: 100%; object-fit: cover; filter: saturate(0.85); }
+
+    /* ── NUMBERS ─────────────────────────────────────────── */
+    .numbers { padding: clamp(4rem, 8vw, 7rem) var(--gutter); border-top: 1px solid var(--c-linen); display: grid; grid-template-columns: repeat(4, 1fr); }
+    .num-item { padding: 2rem clamp(1rem, 3vw, 2.5rem); border-right: 1px solid var(--c-linen); display: flex; flex-direction: column; gap: 0.4rem; }
+    .num-item:first-child { padding-left: 0; }
+    .num-item:last-child { border-right: none; }
+    .num-val { font-family: var(--f-display); font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 300; line-height: 1; }
+    .num-label { font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--c-stone); }
+    .num-note { font-size: 0.75rem; color: var(--c-ink-light); line-height: 1.5; }
+
+    /* ── TESTIMONIALS ────────────────────────────────────── */
+    .testimonials { background: var(--c-parchment); border-top: 1px solid var(--c-linen); }
+    .testimonials .section-header { border: none; }
+    .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5px; background: var(--c-linen); border: 1px solid var(--c-linen); margin-top: clamp(2.5rem, 5vw, 4rem); }
+    .testi { background: var(--c-parchment); padding: clamp(1.8rem, 3vw, 2.5rem); display: flex; flex-direction: column; gap: 1.2rem; }
+    .testi-body { font-family: var(--f-display); font-size: clamp(1rem, 1.6vw, 1.2rem); font-style: italic; font-weight: 300; line-height: 1.65; flex: 1; }
+    .testi-footer { border-top: 1px solid var(--c-linen); padding-top: 1rem; }
+    .testi-name { font-size: 0.68rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; display: block; }
+    .testi-meta { font-size: 0.68rem; color: var(--c-stone); }
+
+    /* ── CTA BAND ────────────────────────────────────────── */
+    .cta-band { padding: clamp(4rem, 9vw, 8rem) var(--gutter); border-top: 1px solid var(--c-linen); display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 3rem; }
+    .cta-band h2 { font-family: var(--f-display); font-size: clamp(2rem, 4.5vw, 4rem); font-weight: 300; line-height: 1.1; }
+    .cta-band h2 em { font-style: italic; color: var(--c-gold); }
+    .cta-actions { display: flex; flex-direction: column; gap: 1rem; align-items: flex-start; }
+
+    /* ── FOOTER ──────────────────────────────────────────── */
+    .footer { background: var(--c-parchment); border-top: 1px solid var(--c-linen); }
+    .footer-main { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; padding: clamp(3rem, 6vw, 5rem) var(--gutter); }
+    .footer-brand p { font-size: 0.8rem; color: var(--c-ink-light); max-width: 34ch; line-height: 1.8; margin-top: 1rem; }
+    .footer-col h4 { font-size: 0.64rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--c-stone); margin-bottom: 1.2rem; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+    .footer-col ul a { font-size: 0.8rem; color: var(--c-ink-light); transition: color 180ms; }
+    .footer-col ul a:hover { color: var(--c-ink); }
+    .footer-bottom { border-top: 1px solid var(--c-linen); padding: 1.5rem var(--gutter); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .footer-bottom p, .footer-bottom a { font-size: 0.68rem; color: var(--c-stone); }
+    .footer-bottom a:hover { color: var(--c-ink); }
+    .footer-legal { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+
+    /* ── RESPONSIVE ──────────────────────────────────────── */
+    @media (max-width: 1024px) {
+      .hero, .intro, .editorial { grid-template-columns: 1fr; }
+      .hero-right { min-height: 55vw; }
+      .numbers { grid-template-columns: repeat(2, 1fr); }
+      .num-item:nth-child(2) { border-right: none; }
+      .num-item:nth-child(3) { padding-left: 0; border-right: 1px solid var(--c-linen); }
+      .footer-main { grid-template-columns: 1fr 1fr; }
+      .cta-band { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .grid-3, .testi-grid { grid-template-columns: 1fr; }
+      .numbers { grid-template-columns: 1fr 1fr; }
+      .footer-main { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <a class="nav-logo" href="index.html">The Pilates Atelier</a>
+    <ul class="nav-links">
+      <li><a href="kurse.html">Kurse</a></li>
+      <li><a href="das-studio.html">Das Studio</a></li>
+      <li><a href="preise.html">Preise</a></li>
+      <li><a href="ueber-mich.html">Über mich</a></li>
+      <li><a href="kontakt.html">Kontakt</a></li>
+    </ul>
+    <a class="nav-cta" href="preise.html">Jetzt starten</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <p class="eyebrow">Reformer Pilates · München Maxvorstadt</p>
+      <h1>Finde deine<br />innere <em>Stärke</em></h1>
+      <p class="hero-lead">
+        The Pilates Atelier ist ein Rückzugsort für alle, die ihren Körper wirklich kennenlernen möchten. Kleine Gruppen, persönliche Betreuung, Reformer-Qualität.
+      </p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="preise.html">Angebot entdecken</a>
+        <a class="btn-ghost" href="kurse.html">Kurse ansehen</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <img
+        src="https://www.thepilatesatelier.de/wp-content/uploads/2023/01/J5A0031PilatesAteler-YvonneMartos-1.jpg"
+        alt="The Pilates Atelier Studio"
+      />
+      <div class="hero-stat">
+        <div class="hero-stat-num">8</div>
+        <div class="hero-stat-label">Max. Personen pro Kurs</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-strip" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Reformer Pilates</span><span class="dot">◆</span>
+      <span>Kleine Gruppen</span><span class="dot">◆</span>
+      <span>Personal Training</span><span class="dot">◆</span>
+      <span>Prenatal &amp; Postnatal</span><span class="dot">◆</span>
+      <span>Mums &amp; Babies</span><span class="dot">◆</span>
+      <span>Schellingstrasse 30</span><span class="dot">◆</span>
+      <span>Reformer Pilates</span><span class="dot">◆</span>
+      <span>Kleine Gruppen</span><span class="dot">◆</span>
+      <span>Personal Training</span><span class="dot">◆</span>
+      <span>Prenatal &amp; Postnatal</span><span class="dot">◆</span>
+      <span>Mums &amp; Babies</span><span class="dot">◆</span>
+      <span>Schellingstrasse 30</span><span class="dot">◆</span>
+    </div>
+  </div>
+
+  <!-- INTRO -->
+  <section class="intro">
+    <div class="intro-left">
+      <h2>Pilates, das sich<br />anfühlt wie <em>nach Hause kommen</em></h2>
+      <p>The Pilates Atelier ist kein Studio von der Stange. Es ist ein sorgfältig gestalteter Raum, in dem Bewegung wieder bedeutungsvoll wird. Jede Stunde ist darauf ausgelegt, Körper und Geist in Einklang zu bringen.</p>
+      <p>Ob du neu im Pilates bist, nach der Geburt wieder einsteigst, oder nach jahrelanger Erfahrung ein höheres Level suchst: Hier findest du das passende Angebot.</p>
+      <a class="btn-ghost" href="das-studio.html">Das Studio kennenlernen</a>
+    </div>
+    <div class="intro-right">
+      <blockquote>
+        „Bewegung sollte keine Qual sein. Sie sollte sich nach Freiheit anfühlen."
+        <cite>— Yvonne, The Pilates Atelier</cite>
+      </blockquote>
+      <div class="pillars">
+        <div class="pillar">
+          <span class="pillar-num">01</span>
+          <div class="pillar-text">
+            <strong>Kleine Gruppen</strong>
+            <p>Maximal 8 Personen pro Kurs. Jede Teilnehmerin bekommt die Aufmerksamkeit, die sie verdient.</p>
+          </div>
+        </div>
+        <div class="pillar">
+          <span class="pillar-num">02</span>
+          <div class="pillar-text">
+            <strong>Zertifizierte Expertise</strong>
+            <p>Professionelle Balletttänzerin und ausgebildete Pilateslehrerin mit tiefem Verständnis für Körpermechanik.</p>
+          </div>
+        </div>
+        <div class="pillar">
+          <span class="pillar-num">03</span>
+          <div class="pillar-text">
+            <strong>Premium Equipment</strong>
+            <p>Professionelle Reformer-Geräte für präzises, gelenkschonendes Training auf höchstem Niveau.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLASSES -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-eyebrow">Kursangebot</span>
+      <h2 class="section-title">Für jeden Moment des Lebens</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="grid-3">
+      <div class="class-card">
+        <span class="class-tag">Gruppe · bis 8 Personen</span>
+        <h3>Reformer<br />Gruppe</h3>
+        <p>Gerätebasiertes Pilates in kleiner Runde, mit Fokus auf Körperbewusstsein, Kraft und Beweglichkeit.</p>
+        <div class="class-meta">
+          <span class="class-detail">55 Min · ab € 30,25 / Stunde</span>
+          <a class="class-link" href="preise.html">Karte sichern</a>
+        </div>
+      </div>
+      <div class="class-card">
+        <span class="class-tag">Privat · 1:1</span>
+        <h3>Personal<br />Training</h3>
+        <p>Komplett individuell. Ideal für Einsteiger, Rehabilitation oder wenn du das Maximale aus jeder Einheit herausholen möchtest.</p>
+        <div class="class-meta">
+          <span class="class-detail">60 Min · ab € 90 / Stunde</span>
+          <a class="class-link" href="preise.html">Karte sichern</a>
+        </div>
+      </div>
+      <div class="class-card">
+        <span class="class-tag">Duo · 2 Personen</span>
+        <h3>Duo<br />Training</h3>
+        <p>Gemeinsam mit einer Freundin — persönlich betreut, zu einem fairen Preis.</p>
+        <div class="class-meta">
+          <span class="class-detail">60 Min · ab € 55 / Std. p.P.</span>
+          <a class="class-link" href="preise.html">Karte sichern</a>
+        </div>
+      </div>
+      <div class="class-card">
+        <span class="class-tag">Gruppe · Prenatal</span>
+        <h3>Prenatal<br />Pilates</h3>
+        <p>Sanftes, sicheres Training für werdende Mütter — angepasst an jedes Trimester.</p>
+        <div class="class-meta">
+          <span class="class-detail">55 Min · ab € 31 / Stunde</span>
+          <a class="class-link" href="preise.html">Karte sichern</a>
+        </div>
+      </div>
+      <div class="class-card">
+        <span class="class-tag">Gruppe · Postnatal</span>
+        <h3>Mums<br />&amp; Babies</h3>
+        <p>Der sanfte Wiedereinstieg nach der Geburt — Babys sind herzlich willkommen.</p>
+        <div class="class-meta">
+          <span class="class-detail">55 Min · ab € 31 / Stunde</span>
+          <a class="class-link" href="preise.html">Karte sichern</a>
+        </div>
+      </div>
+      <div class="class-card">
+        <span class="class-tag">Privat · Gruppe</span>
+        <h3>Geschlossene<br />Gruppe</h3>
+        <p>Für Freundinnen, Kolleginnen oder Teams: exklusive Kurse zu euren Wunschterminen.</p>
+        <div class="class-meta">
+          <span class="class-detail">60 Min · ab € 45 / Std. p.P.</span>
+          <a class="class-link" href="preise.html">Karte sichern</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDITORIAL -->
+  <section class="editorial">
+    <div class="editorial-left">
+      <p class="eyebrow">Das Studio</p>
+      <h2>Ein Ort der<br /><em>Stille</em> im Herzen Münchens</h2>
+      <p>Schellingstrasse 30, Maxvorstadt. Mitten in München, und doch weit weg vom Lärm der Stadt. Helles Naturlicht, warme Materialien, keine Ablenkung. Jedes Detail wurde bewusst gewählt.</p>
+      <a class="btn-primary" href="das-studio.html">Studio ansehen</a>
+    </div>
+    <div class="editorial-right">
+      <img
+        src="https://www.thepilatesatelier.de/wp-content/uploads/2023/07/Das-Studio.jpg"
+        alt="The Pilates Atelier Studio Innenraum"
+      />
+    </div>
+  </section>
+
+  <!-- NUMBERS -->
+  <section class="numbers">
+    <div class="num-item">
+      <span class="num-val">8</span>
+      <span class="num-label">Max. Personen</span>
+      <p class="num-note">Kleine Gruppen garantieren echte Betreuung.</p>
+    </div>
+    <div class="num-item">
+      <span class="num-val">5+</span>
+      <span class="num-label">Jahre Erfahrung</span>
+      <p class="num-note">Spezialisierung auf Frauen, Rehabilitation und Reformer.</p>
+    </div>
+    <div class="num-item">
+      <span class="num-val">6</span>
+      <span class="num-label">Kursformate</span>
+      <p class="num-note">Von Prenatal bis Personal Training.</p>
+    </div>
+    <div class="num-item">
+      <span class="num-val">∞</span>
+      <span class="num-label">Geduld</span>
+      <p class="num-note">Jede Teilnehmerin wird dort abgeholt, wo sie steht.</p>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials section">
+    <div class="section-header">
+      <span class="section-eyebrow">Stimmen</span>
+      <h2 class="section-title">Was unsere Teilnehmerinnen sagen</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="testi-grid">
+      <div class="testi">
+        <p class="testi-body">„Ein sehr persönliches, tolles Studio mit einer wirklich erfahrenen Inhaberin, deren Stunden herausfordernd aber auch wirklich effektiv sind. Sie achtet genau auf eine korrekte Ausführung, was ich besonders schätze."</p>
+        <div class="testi-footer">
+          <span class="testi-name">M.</span>
+          <span class="testi-meta">Google Rezension</span>
+        </div>
+      </div>
+      <div class="testi">
+        <p class="testi-body">„Bestes Pilates Studio in München. Nach wenigen Wochen sieht man schon die Auswirkungen des Trainings. Das Studio ist schön eingerichtet und Yvonne steckt jeden mit ihrer guten Laune an."</p>
+        <div class="testi-footer">
+          <span class="testi-name">P.L.</span>
+          <span class="testi-meta">Google Rezension</span>
+        </div>
+      </div>
+      <div class="testi">
+        <p class="testi-body">„My first experience with Reformer Pilates was amazing! I enjoyed every minute with Yvonne, who is an incredible professional. She adapts to your needs and guides you with so much energy and joy."</p>
+        <div class="testi-footer">
+          <span class="testi-name">T.W.</span>
+          <span class="testi-meta">Google Rezension</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BAND -->
+  <section class="cta-band">
+    <h2>Bereit,<br />deinen <em>ersten Schritt</em> zu machen?</h2>
+    <div class="cta-actions">
+      <a class="btn-primary" href="preise.html">Angebot &amp; Preise ansehen</a>
+      <a class="btn-ghost" href="kontakt.html">Erstgespräch vereinbaren</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a class="nav-logo" href="index.html" style="font-family:var(--f-display);font-size:1rem;font-weight:400;letter-spacing:0.13em;text-transform:uppercase;">The Pilates Atelier</a>
+        <p>Reformer Pilates in München Maxvorstadt. Kleine Gruppen, persönliche Betreuung, ein Ort der Ruhe.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Kurse</h4>
+        <ul>
+          <li><a href="kurse.html">Reformer Gruppe</a></li>
+          <li><a href="kurse.html">Personal Training</a></li>
+          <li><a href="kurse.html">Duo Training</a></li>
+          <li><a href="kurse.html">Prenatal</a></li>
+          <li><a href="kurse.html">Mums &amp; Babies</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Studio</h4>
+        <ul>
+          <li><a href="ueber-mich.html">Über mich</a></li>
+          <li><a href="das-studio.html">Das Atelier</a></li>
+          <li><a href="preise.html">Preise</a></li>
+          <li><a href="kontakt.html">Kontakt</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Kontakt</h4>
+        <ul>
+          <li><a href="https://www.google.com/maps/place/The+Pilates+Atelier/@48.1505383,11.5734416,17z" target="_blank">Schellingstrasse 30</a></li>
+          <li><a href="https://www.google.com/maps/place/The+Pilates+Atelier/@48.1505383,11.5734416,17z" target="_blank">80799 München</a></li>
+          <li><a href="https://www.instagram.com/thepilatesatelier/" target="_blank">Instagram</a></li>
+          <li><a href="mailto:info@thepilatesatelier.de">info@thepilatesatelier.de</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 The Pilates Atelier · München</p>
+      <div class="footer-legal">
+        <a href="#">Impressum</a>
+        <a href="#">Datenschutz</a>
+        <a href="#">AGBs</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

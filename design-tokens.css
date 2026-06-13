@@ -1,0 +1,47 @@
+/*
+  ═══════════════════════════════════════════════════════════
+  THE PILATES ATELIER — Design System
+  Concept 3: The Sanctuary
+  Single source of truth. Paste :root into every new page.
+  ═══════════════════════════════════════════════════════════
+
+  PALETTE STRATEGY: Restrained warm neutrals
+  One warm temperature (~30°) across all surfaces.
+  Sage is the single cool note. Gold is the sole accent.
+  No pure black. No pure white. Ever.
+
+  LIGHT BACKGROUND RULE (non-negotiable):
+  All backgrounds must fall within this range:
+    #FAF8F5 cream  →  #F3EDE3 parchment  →  #EDE5D8 linen  →  #E4DAC8 sand
+  Dark backgrounds are forbidden.
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap');
+
+:root {
+  /* ── Surfaces ─────────────────────────────────────────── */
+  --c-cream:      #FAF8F5;   /* page background             */
+  --c-parchment:  #F3EDE3;   /* raised sections, widget bg  */
+  --c-linen:      #EDE5D8;   /* borders, grid gaps          */
+  --c-sand:       #E4DAC8;   /* deepest allowed background  */
+
+  /* ── Text ─────────────────────────────────────────────── */
+  --c-ink:        #2B2520;   /* primary — headings, body    */
+  --c-ink-light:  #5A504A;   /* secondary — supporting copy */
+  --c-stone:      #C9BAA8;   /* tertiary — meta, captions   */
+
+  /* ── Accent ───────────────────────────────────────────── */
+  --c-gold:       #B09A7A;   /* italic heads, CTAs, accents */
+  --c-gold-light: #D4C4AC;   /* gold hover / soft accents   */
+
+  /* ── Nature ───────────────────────────────────────────── */
+  --c-sage:       #8A9E8C;   /* eyebrows, notes, tags       */
+  --c-sage-light: #C5D2C6;   /* sage hover                  */
+
+  /* ── Typography ───────────────────────────────────────── */
+  --f-display: 'Cormorant Garamond', Georgia, serif;
+  --f-body:    'DM Sans', system-ui, sans-serif;
+
+  /* ── Page gutter (fluid) ──────────────────────────────── */
+  --gutter: clamp(1.5rem, 5vw, 4rem);
+}

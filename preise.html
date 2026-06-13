@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Preise – The Pilates Atelier</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─── TOKENS ─────────────────────────────────────────── */
+    :root {
+      --c-cream:      #FAF8F5;
+      --c-parchment:  #F3EDE3;
+      --c-linen:      #EDE5D8;
+      --c-stone: #C9BAA8;
+      --c-sage:       #8A9E8C;
+      --c-ink:        #2B2520;
+      --c-ink-light:  #5A504A;
+      --c-gold:       #B09A7A;
+
+      --f-display: 'Cormorant Garamond', Georgia, serif;
+      --f-body:    'DM Sans', system-ui, sans-serif;
+    }
+
+    /* ─── RESET ──────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; scroll-behavior: smooth; }
+    body {
+      background: var(--c-cream);
+      color: var(--c-ink);
+      font-family: var(--f-body);
+      font-weight: 300;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── NAV ─────────────────────────────────────────────── */
+    .nav {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--c-cream);
+      border-bottom: 1px solid var(--c-linen);
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0 clamp(1.5rem, 5vw, 4rem);
+      height: 68px;
+    }
+    .nav-logo {
+      font-family: var(--f-display);
+      font-size: 1.15rem; font-weight: 400;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--c-ink); text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--c-ink-light); text-decoration: none; transition: color 0.2s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--c-ink); }
+    .nav-cta {
+      font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase;
+      padding: 0.55rem 1.4rem; border: 1px solid var(--c-ink);
+      color: var(--c-ink); text-decoration: none;
+      transition: background 0.22s, color 0.22s;
+    }
+    .nav-cta:hover { background: var(--c-ink); color: var(--c-cream); }
+
+    /* ─── HERO ────────────────────────────────────────────── */
+    .hero {
+      padding: clamp(4rem, 9vw, 8rem) clamp(1.5rem, 5vw, 4rem) clamp(2.5rem, 5vw, 4rem);
+      max-width: 900px;
+    }
+    .hero-eyebrow {
+      font-size: 0.65rem; letter-spacing: 0.24em; text-transform: uppercase;
+      color: var(--c-sage); margin-bottom: 1.2rem;
+    }
+    .hero h1 {
+      font-family: var(--f-display);
+      font-size: clamp(3rem, 7vw, 5.5rem); font-weight: 300; line-height: 1.05;
+      color: var(--c-ink); margin-bottom: 1.6rem;
+    }
+    .hero h1 em { font-style: italic; color: var(--c-gold); }
+    .hero-lead {
+      font-size: 1rem; color: var(--c-ink-light);
+      max-width: 56ch; line-height: 1.8; margin-bottom: 0.8rem;
+    }
+    .hero-note { font-size: 0.72rem; color: var(--c-stone); letter-spacing: 0.04em; }
+
+    /* ─── DIVIDER ─────────────────────────────────────────── */
+    .divider { height: 1px; background: var(--c-linen); margin: 0 clamp(1.5rem, 5vw, 4rem); }
+
+    /* ─── TABS ────────────────────────────────────────────── */
+    .tabs-section {
+      padding: clamp(3rem, 6vw, 5rem) clamp(1.5rem, 5vw, 4rem) clamp(3rem, 6vw, 5rem);
+    }
+    .tabs-nav {
+      display: flex; gap: 0;
+      border-bottom: 1px solid var(--c-linen);
+      margin-bottom: clamp(2.5rem, 5vw, 4rem);
+      overflow-x: auto; scrollbar-width: none;
+    }
+    .tabs-nav::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      font-family: var(--f-body); font-size: 0.68rem; font-weight: 400;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--c-ink-light); background: none; border: none;
+      border-bottom: 2px solid transparent;
+      padding: 0.9rem 1.8rem 0.9rem 0; margin-right: 1.8rem;
+      cursor: pointer; white-space: nowrap;
+      transition: color 0.2s, border-color 0.2s; margin-bottom: -1px;
+    }
+    .tab-btn:hover { color: var(--c-ink); }
+    .tab-btn.active { color: var(--c-ink); border-bottom-color: var(--c-gold); }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* ─── CATEGORY BLOCK ──────────────────────────────────── */
+    .category {
+      background: var(--c-parchment);
+      border: 1px solid var(--c-linen);
+      padding: clamp(1.8rem, 3.5vw, 2.8rem);
+      margin-bottom: clamp(2rem, 4vw, 3rem);
+    }
+    .category-header {
+      display: flex; align-items: baseline; gap: 1.5rem; margin-bottom: 2rem;
+    }
+    .category-title {
+      font-family: var(--f-display);
+      font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 300; color: var(--c-ink);
+      white-space: nowrap;
+    }
+    .category-line { flex: 1; height: 1px; background: var(--c-linen); }
+
+    /* ─── PRICING GRID ────────────────────────────────────── */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1.5px;
+      background: var(--c-linen);
+      border: 1px solid var(--c-linen);
+    }
+
+    /* ─── PRICE CARD — unified structure ─────────────────── */
+    /*
+      Every card follows this exact column stack:
+        .pc-name        label (e.g. "10er-Karte")
+        .pc-price       large number + currency
+        .pc-meta        validity + optional note
+        spacer (flex: 1 pushes footer down)
+        .pc-footer      details text + CTA button
+    */
+    .price-card {
+      background: var(--c-cream);
+      padding: clamp(1.4rem, 2.5vw, 2rem);
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      transition: background 0.2s;
+      position: relative;
+    }
+    .price-card:hover { background: var(--c-linen); }
+
+    /* Membership variant — slight tint */
+    .price-card.membership { background: var(--c-linen); }
+    .price-card.membership:hover { background: #E4DAC8; }
+    .price-card.membership::after {
+      content: 'Mitgliedschaft';
+      position: absolute; top: 1.1rem; right: 1.3rem;
+      font-size: 0.56rem; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--c-sage);
+    }
+
+    /* Name label */
+    .pc-name {
+      font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--c-ink-light); margin-bottom: 0.6rem;
+    }
+
+    /* Price */
+    .pc-price {
+      font-family: var(--f-display);
+      font-size: clamp(2.2rem, 4vw, 3rem); font-weight: 300;
+      color: var(--c-ink); line-height: 1; margin-bottom: 0.5rem;
+    }
+    .pc-price sup {
+      font-size: 0.46em; vertical-align: super;
+      font-family: var(--f-body); font-weight: 300;
+    }
+    .pc-price sub {
+      font-size: 0.36em; vertical-align: baseline;
+      font-family: var(--f-body); font-weight: 300; color: var(--c-ink-light);
+    }
+
+    /* Validity + note */
+    .pc-meta { margin-bottom: 0; }
+    .pc-validity {
+      font-size: 0.72rem; color: var(--c-stone); display: block;
+    }
+    .pc-note {
+      font-size: 0.7rem; color: var(--c-sage); font-style: italic;
+      display: block; margin-top: 0.15rem;
+    }
+
+    /* Spacer pushes footer to bottom */
+    .pc-spacer { flex: 1; }
+
+    /* Footer row */
+    .pc-footer {
+      margin-top: 1.4rem;
+      padding-top: 1.1rem;
+      border-top: 1px solid var(--c-linen);
+    }
+    .price-card.membership .pc-footer { border-color: var(--c-stone); }
+
+    .pc-details {
+      font-size: 0.69rem; color: var(--c-ink-light); margin-bottom: 1rem; line-height: 1.5;
+    }
+
+    /* CTA — full-width solid button */
+    .pc-cta {
+      display: block; width: 100%;
+      padding: 0.65rem 1rem;
+      font-family: var(--f-body);
+      font-size: 0.66rem; font-weight: 500;
+      letter-spacing: 0.16em; text-transform: uppercase;
+      text-align: center; text-decoration: none;
+      background: var(--c-ink); color: var(--c-cream);
+      border: none; cursor: pointer;
+      transition: background 0.22s;
+    }
+    .pc-cta:hover { background: #1a110e; }
+
+    /* Membership CTA — outlined variant to distinguish from purchase cards */
+    .price-card.membership .pc-cta {
+      background: transparent;
+      color: var(--c-ink);
+      border: 1px solid var(--c-ink);
+    }
+    .price-card.membership .pc-cta:hover { background: var(--c-ink); color: var(--c-cream); }
+
+    /* ─── EVERSPORTS WIDGET ───────────────────────────────── */
+    .widget-section {
+      padding: clamp(2rem, 4vw, 3.5rem) clamp(1.5rem, 5vw, 4rem);
+      background: var(--c-parchment);
+      border-top: 1px solid var(--c-linen); border-bottom: 1px solid var(--c-linen);
+      margin: clamp(2.5rem, 5vw, 4rem) 0;
+    }
+    .widget-eyebrow {
+      font-size: 0.65rem; letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--c-sage); margin-bottom: 0.8rem;
+    }
+    .widget-heading {
+      font-family: var(--f-display);
+      font-size: clamp(1.4rem, 2.5vw, 1.8rem); font-weight: 300;
+      color: var(--c-ink); margin-bottom: 1.8rem;
+    }
+
+    /* ─── QUOTE BAND ──────────────────────────────────────── */
+    .quote-band {
+      padding: clamp(3rem, 6vw, 5rem) clamp(1.5rem, 5vw, 4rem);
+      display: flex; align-items: center; gap: 2rem;
+    }
+    .quote-mark {
+      font-family: var(--f-display); font-size: 6rem; line-height: 0.6;
+      color: var(--c-linen); flex-shrink: 0; user-select: none;
+    }
+    .quote-text {
+      font-family: var(--f-display);
+      font-size: clamp(1.1rem, 2.2vw, 1.5rem); font-weight: 300; font-style: italic;
+      color: var(--c-ink-light); line-height: 1.5;
+    }
+    .quote-author {
+      font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--c-stone); margin-top: 0.8rem;
+    }
+
+    /* ─── FOOTER STRIP ────────────────────────────────────── */
+    .footer-strip {
+      padding: 2rem clamp(1.5rem, 5vw, 4rem);
+      border-top: 1px solid var(--c-linen);
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-strip p { font-size: 0.7rem; color: var(--c-stone); letter-spacing: 0.04em; }
+    .footer-strip a {
+      font-size: 0.7rem; color: var(--c-ink-light); text-decoration: none; letter-spacing: 0.08em;
+    }
+    .footer-strip a:hover { color: var(--c-ink); }
+
+    /* ─── RESPONSIVE ──────────────────────────────────────── */
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .pricing-grid { grid-template-columns: 1fr; }
+      .quote-mark { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <a class="nav-logo" href="index.html">The Pilates Atelier</a>
+    <ul class="nav-links">
+      <li><a href="kurse.html">Kurse</a></li>
+      <li><a href="das-studio.html">Das Studio</a></li>
+      <li><a href="#" class="active">Preise</a></li>
+      <li><a href="ueber-mich.html">Über mich</a></li>
+      <li><a href="kontakt.html">Kontakt</a></li>
+    </ul>
+    <a class="nav-cta" href="https://www.eversports.de/widget/w/OK-VwH" target="_blank">Jetzt starten</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <p class="hero-eyebrow">Preise &amp; Angebote</p>
+    <h1>Investiere in<br /><em>dein Wohlbefinden</em></h1>
+    <p class="hero-lead">
+      Genieße ein individuelles Pilates-Workout, das ganz zu dir passt. Ob Einzelstunde, Karte oder Mitgliedschaft — wähle das Angebot, das zu deinem Rhythmus passt, und starte noch heute.
+    </p>
+    <p class="hero-note">* Alle Preise inkl. Umsatzsteuer</p>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- TABS + PRICING -->
+  <section class="tabs-section">
+
+    <nav class="tabs-nav" role="tablist" aria-label="Kursarten">
+      <button class="tab-btn active" role="tab" aria-selected="true"  data-tab="gruppe">Gruppe</button>
+      <button class="tab-btn"        role="tab" aria-selected="false" data-tab="privat">Privat</button>
+      <button class="tab-btn"        role="tab" aria-selected="false" data-tab="duo">Duo</button>
+      <button class="tab-btn"        role="tab" aria-selected="false" data-tab="geschlossen">Geschlossene Gruppe</button>
+    </nav>
+
+    <!-- ════════════════════════════════════════
+         TAB: GRUPPE
+    ════════════════════════════════════════ -->
+    <div class="tab-panel active" id="tab-gruppe" role="tabpanel">
+
+      <!-- Gruppe: Drop-in & Karten -->
+      <div class="category">
+        <div class="category-header">
+          <h2 class="category-title">Gruppe</h2>
+          <div class="category-line"></div>
+        </div>
+        <div class="pricing-grid">
+
+          <div class="price-card">
+            <span class="pc-name">Drop-in</span>
+            <div class="pc-price"><sup>€</sup>38</div>
+            <div class="pc-meta">
+              <span class="pc-validity">1 Monat gültig</span>
+            </div>
+            <div class="pc-spacer"></div>
+            <div class="pc-footer">
+              <p class="pc-details">Ideal zum Reinschnuppern — komm einfach vorbei.</p>
+              <a class="pc-cta" href="https://www.eversports.de/o/the-pilates-atelier/3f7e7c54-3bb3-4f5f-b5a4-cde62dde3f4d" target="_blank">Einzelstunde kaufen</a>
+            </div>
+          </div>
+
+          <div class="price-card">
+            <span class="pc-name">10er-Karte</span>
+            <div class="pc-price"><sup>€</sup>325</div>
+            <div class="pc-meta">
+              <span class="pc-validity">3 Monate gültig</span>
+              <span class="pc-note">€ 32,50 pro Stunde</span>
+            </div>
+            <div class="pc-spacer"></div>
+            <div class="pc-footer">
+              <p class="pc-details">Flexibel trainieren und dabei sparen — dein Einstieg in die Regelmäßigkeit.</p>
+              <a class="pc-cta" href="https://www.eversports.de/org/product/f078ac54-e7f9-4752-a3a3-050bf0f5bdb0?venueId=23056019-4c69-420f-9b4b-eb7e899ad9e0" target="_blank">10er-Karte sichern</a>
+            </div>
+          </div>
+
+          <div class="price-card">
+            <span class="pc-name">20er-Karte</span>
+            <div class="pc-price"><sup>€</sup>605</div>
+            <div class="pc-meta">
+              <span class="pc-validity">6 Monate gültig</span>
+              <span class="pc-note">€ 30,25 pro Stunde</span>
+            </div>
+            <div class="pc-spacer"></div>
+            <div class="pc-footer">
+              <p class="pc-details">Das beste Preis-Leistungs-Verhältnis für alle, die Pilates fest in den Alltag integrieren.</p>
+              <a class="pc-cta" href="https://www.eversports.de/o/the-pilates-atelier/afb9247e-025f-43f0-8b4e-f6b12f251696" target="_blank">20er-Karte sichern</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Gruppe: Mitgliedschaften -->
+      <div class="category">
+        <div class="category-header">
+          <h2 class="category-title">Mitgliedschaften</h2>
+          <div class="category-line"></div>
+        </div>
+        <div class="pricing-grid">
+
+          <div class="price-card membership">
+            <span class="pc-name">1× Wöchentlich</span>
+            <div class="pc-price"><sup>€</sup>125<sub>/Monat</sub></div>
+            <div class="pc-meta">
+              <span class="pc-validity">1 Stunde pro Woche</span>
+            </div>
+            <div class="pc-spacer"></div>
+            <div class="pc-footer">
+              <p class="pc-details">Mindestlaufzeit 1 Monat · 1 Monat Kündigungsfrist</p>
+              <a class="pc-cta" href="https://www.eversports.de/mt/the-pilates-atelier/27531" target="_blank">Mitglied werden</a>
+            </div>
+          </div>
+
+          <div class="price-card membership">
+            <span class="pc-name">2× Wöchentlich</span>
+            <div class="pc-price"><sup>€</sup>235<sub>/Monat</sub></div>
+            <div class="pc-meta">
+              <span class="pc-validity">2 Stunden pro Woche</span>
+            </div>
+            <div class="pc-spacer"></div>
+            <div class="pc-footer">
+              <p class="pc-details">Mindestlaufzeit 1 Monat · 1 Monat Kündigungsfrist</p>
+              <a class="pc-cta" href="https://www.eversports.de/mt/the-pilates-atelier/27545" target="_blank">Mitglied werden</a>
+            </div>
+          </div>
+
+          <div class="price-card membership">
+            <span class="pc-name">3× Wöchentlich</span>
+            <div class="pc-price"><sup>€</sup>340<sub>/Monat</sub></div>
+            <div class="pc-meta">
+              <span class="pc-validity">3 Stunden pro Woche</span>
+            </div>
+            <div class="pc-spacer"></div>
+            <div class="pc-footer">
+              <p class="pc-details">Mindestlaufzeit 1 Monat · 1 Monat Kündigungsfrist</p>
+              <a class="pc-cta" href="https://www.eversports.de/mt/the-pilates-atelier/27546" target="_blank">Mitglied werden</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Gruppe: Mums & Babies -->
+      <div class="category">
+        <div class="category-header">
+          <h2 class="category-title">Mums &amp; Babies</h2>
+          <div class="category-line"></div>
+        </div>
+        <div class="pricing-grid">
+
+          <div class="price-card">
+            <span class="pc-name">Drop-in</span>
+            <div class="pc-price"><sup>€</sup>38</div>
+            <div class="pc-meta">
+              <span class="pc-validity">1 Monat gültig</span>
+            </div>
+            <div class="pc-spacer"></div>
+            <div class="pc-footer">
+              <p class="pc-details">Einmal ausprobieren — mit Baby willkommen.</p>
+              <a class="pc-cta" href="https://www.eversports.de/o/the-pilates-atelier/d5c9046b-427e-4210-a105-e7885875e6f8" target="_blank">Einzelstunde kaufen</a>
+            </div>
+          </div>
+
+          <div class="price-card">
+            <span class="pc-name">5er-Karte</span>
+            <div class="pc-price"><sup>€</sup>165</div>
+            <div class="pc-meta">
+              <span class="pc-validity">2 Monate gültig</span>
+              <span class="pc-note">€ 33,– pro Stunde</span>
+            </div>
+            <div class="pc-spacer"></div>
+            <div class="pc-footer">
+              <p class="pc-details">Für einen sanften, regelmäßigen Wiedereinstieg nach der Geburt.</p>
+              <a class="pc-cta" href="https://www.eversports.de/o/the-pilates-atelier/08e4e464-2908-48b9-bb02-5f6b342758c9" target="_blank">5er-Karte sichern</a>
+            </div>
+          </div>
+
+          <div class="price-card">
+            <span class="pc-name">10er-Karte</span>
+            <div class="pc-price"><sup>€</sup>310</div>
+            <div class="pc-meta">
+              <span class="pc-validity">4 Monate gültig</span>
+              <span class="pc-note">€ 31,– pro Stunde</span>
+            </div>
+            <div class="pc-spacer"></div>
+            <div class="pc-footer">
+              <p class="pc-details">Mehr Zeit für dich und dein Baby — zum besten Preis.</p>
+              <a class="pc-cta" href="https://www.eversports.de/o/the-pilates-atelier/c3bfda9f-e245-4b2f-af98-6c76f53f4fee" target="_blank">10er-Karte sichern</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Gruppe: Prenatal -->
+      <div class="category">
+        <div class="category-header">
+          <h2 class="category-title">Prenatal</h2>
+          <div class="category-line"></div>
+        </div>
+        <div class="pricing-grid">
+
+          <div class="price-card">
+            <span class="pc-name">Drop-in Prenatal</span>
+            <div class="pc-price"><sup>€</sup>38</div>
+            <div class="pc-meta">
+              <span class="pc-validity">1 Monat gültig</span>
+            </div>
+            <div class="pc-spacer"></div>
+            <div class="pc-footer">
+              <p class="pc-details">Speziell für werdende Mütter — sanft, sicher, effektiv.</p>
+              <a class="pc-cta" href="https://www.eversports.de/o/the-pilates-atelier/d2569ec8-5b86-4c52-9cd1-d19d76baec10" target="_blank">Einzelstunde kaufen</a>
+            </div>
+          </div>
+
+          <div class="price-card">
+            <span class="pc-name">5er-Karte</span>
+            <div class="pc-price"><sup>€</sup>165</div>
+            <div class="pc-meta">
+              <span class="pc-validity">2 Monate gültig</span>
+              <span class="pc-note">€ 33,– pro Stunde</span>
+            </div>
+            <div class="pc-spacer"></div>
+            <div class="pc-footer">
+              <p class="pc-details">Bewegung die deinem Körper und deinem Baby gut tut.</p>
+              <a class="pc-cta" href="https://www.eversports.de/o/the-pilates-atelier/ee2b7a77-d91b-43db-80ab-26cbdcf8ca31" target="_blank">5er-Karte sichern</a>
+            </div>
+          </div>
+
+          <div class="price-card">
+            <span class="pc-name">10er-Karte</span>
+            <div class="pc-price"><sup>€</sup>310</div>
+            <div class="pc-meta">
+              <span class="pc-validity">4 Monate gültig</span>
+              <span class="pc-note">€ 31,– pro Stunde</span>
+            </div>
+            <div class="pc-spacer"></div>
+            <div class="pc-footer">
+              <p class="pc-details">Das vollständige Begleitmaterial für deine gesamte Schwangerschaft.</p>
+              <a class="pc-cta" href="https://www.eversports.de/o/the-pilates-atelier/1083c5ed-6866-49f3-a14c-e44dd5382021" target="_blank">10er-Karte sichern</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div><!-- /tab-gruppe -->
+
+    <!-- ════════════════════════════════════════
+         TAB: PRIVAT
+    ════════════════════════════════════════ -->
+    <div class="tab-panel" id="tab-privat" role="tabpanel">
+      <div class="category">
+        <div class="category-header">
+          <h2 class="category-title">Personal Training</h2>
+          <div class="category-line"></div>
+        </div>
+        <div class="pricing-grid">
+
+          <div class="price-card">
+            <span class="pc-name">1 Stunde</span>
+            <div class="pc-price"><sup>€</sup>105</div>
+            <div class="pc-meta">
+              <span class="pc-validity">1 Monat gültig</span>
+            </div>
+            <div class="pc-spacer"></div>
+            <div class="pc-footer">
+              <p class="pc-details">Dein erstes Personal Training — 100 % auf dich zugeschnitten.</p>
+              <a class="pc-cta" href="https://www.eversports.de/o/the-pilates-atelier/5e3bb1b0-b2b9-407e-8a3d-cd32f9ced88b" target="_blank">Einzelstunde kaufen</a>
+            </div>
+          </div>
+
+          <div class="price-card">
+            <span class="pc-name">10er-Karte</span>
+            <div class="pc-price"><sup>€</sup>950</div>
+            <div class="pc-meta">
+              <span class="pc-validity">3 Monate gültig</span>
+              <span class="pc-note">€ 95,– pro Stunde</span>
+            </div>
+            <div class="pc-spacer"></div>
+            <div class="pc-footer">
+              <p class="pc-details">Intensives, persönliches Training für spürbare Ergebnisse.</p>
+              <a class="pc-cta" href="https://www.eversports.de/o/the-pilates-atelier/ac87c0f2-4e3a-4de7-9a62-3968ed2650bd" target="_blank">10er-Karte sichern</a>
+            </div>
+          </div>
+
+          <div class="price-card">
+            <span class="pc-name">20er-Karte</span>
+            <div class="pc-price"><sup>€</sup>1.800</div>
+            <div class="pc-meta">
+              <span class="pc-validity">6 Monate gültig</span>
+              <span class="pc-note">€ 90,– pro Stunde</span>
+            </div>
+            <div class="pc-spacer"></div>
+            <div class="pc-footer">
+              <p class="pc-details">Das ultimative Commitment zu dir selbst — mit dem besten Stundensatz.</p>
+              <a class="pc-cta" href="https://www.eversports.de/org/product/495c09f8-54b6-4a15-9350-7a9ca170f754?venueId=23056019-4c69-420f-9b4b-eb7e899ad9e0" target="_blank">20er-Karte sichern</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div><!-- /tab-privat -->
+
+    <!-- ════════════════════════════════════════
+         TAB: DUO
+    ════════════════════════════════════════ -->
+    <div class="tab-panel" id="tab-duo" role="tabpanel">
+      <div class="category">
+        <div class="category-header">
+          <h2 class="category-title">Duo Training</h2>
+          <div class="category-line"></div>
+        </div>
+        <div class="pricing-grid">
+
+          <div class="price-card">
+            <span class="pc-name">1 Stunde</span>
+            <div class="pc-price"><sup>€</sup>59</div>
+            <div class="pc-meta">
+              <span class="pc-validity">1 Monat gültig</span>
+              <span class="pc-note">Preis pro Person</span>
+            </div>
+            <div class="pc-spacer"></div>
+            <div class="pc-footer">
+              <p class="pc-details">Zusammen trainieren — zu zweit macht Pilates noch mehr Spaß.</p>
+              <a class="pc-cta" href="https://www.eversports.de/o/the-pilates-atelier/938abb28-8a09-4775-b3b7-ec983baceb8a" target="_blank">Einzelstunde kaufen</a>
+            </div>
+          </div>
+
+          <div class="price-card">
+            <span class="pc-name">10er-Karte</span>
+            <div class="pc-price"><sup>€</sup>570</div>
+            <div class="pc-meta">
+              <span class="pc-validity">3 Monate gültig</span>
+              <span class="pc-note">€ 57,– pro Stunde · pro Person</span>
+            </div>
+            <div class="pc-spacer"></div>
+            <div class="pc-footer">
+              <p class="pc-details">Regelmäßig gemeinsam trainieren und mehr erreichen.</p>
+              <a class="pc-cta" href="https://www.eversports.de/o/the-pilates-atelier/1f76a309-2f7b-4a1c-ad38-376377bb1cae" target="_blank">10er-Karte sichern</a>
+            </div>
+          </div>
+
+          <div class="price-card">
+            <span class="pc-name">20er-Karte</span>
+            <div class="pc-price"><sup>€</sup>1.100</div>
+            <div class="pc-meta">
+              <span class="pc-validity">6 Monate gültig</span>
+              <span class="pc-note">€ 55,– pro Stunde · pro Person</span>
+            </div>
+            <div class="pc-spacer"></div>
+            <div class="pc-footer">
+              <p class="pc-details">Das beste Angebot für alle, die Pilates langfristig gemeinsam erleben wollen.</p>
+              <a class="pc-cta" href="https://www.eversports.de/org/product/be06ea07-92eb-48f9-92b4-07ad0da63a69?venueId=23056019-4c69-420f-9b4b-eb7e899ad9e0" target="_blank">20er-Karte sichern</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div><!-- /tab-duo -->
+
+    <!-- ════════════════════════════════════════
+         TAB: GESCHLOSSENE GRUPPE
+    ════════════════════════════════════════ -->
+    <div class="tab-panel" id="tab-geschlossen" role="tabpanel">
+      <div class="category">
+        <div class="category-header">
+          <h2 class="category-title">Geschlossene Gruppe</h2>
+          <div class="category-line"></div>
+        </div>
+        <div class="pricing-grid">
+
+          <div class="price-card">
+            <span class="pc-name">1 Stunde</span>
+            <div class="pc-price"><sup>€</sup>49</div>
+            <div class="pc-meta">
+              <span class="pc-validity">1 Monat gültig</span>
+              <span class="pc-note">Preis pro Person</span>
+            </div>
+            <div class="pc-spacer"></div>
+            <div class="pc-footer">
+              <p class="pc-details">Deine eigene Gruppe, euer eigener Rhythmus.</p>
+              <a class="pc-cta" href="https://www.eversports.de/org/product/ba3f30e9-a17a-439c-8c05-2ccb0b4c4392?venueId=23056019-4c69-420f-9b4b-eb7e899ad9e0" target="_blank">Einzelstunde kaufen</a>
+            </div>
+          </div>
+
+          <div class="price-card">
+            <span class="pc-name">10er-Karte</span>
+            <div class="pc-price"><sup>€</sup>470</div>
+            <div class="pc-meta">
+              <span class="pc-validity">3 Monate gültig</span>
+              <span class="pc-note">€ 47,– pro Stunde · pro Person</span>
+            </div>
+            <div class="pc-spacer"></div>
+            <div class="pc-footer">
+              <p class="pc-details">Regelmäßig trainieren — in eurer vertrauten Runde.</p>
+              <a class="pc-cta" href="https://www.eversports.de/org/product/ea5ee551-1729-4b09-aeb8-81309954f0a6?venueId=23056019-4c69-420f-9b4b-eb7e899ad9e0" target="_blank">10er-Karte sichern</a>
+            </div>
+          </div>
+
+          <div class="price-card">
+            <span class="pc-name">20er-Karte</span>
+            <div class="pc-price"><sup>€</sup>900</div>
+            <div class="pc-meta">
+              <span class="pc-validity">6 Monate gültig</span>
+              <span class="pc-note">€ 45,– pro Stunde · pro Person</span>
+            </div>
+            <div class="pc-spacer"></div>
+            <div class="pc-footer">
+              <p class="pc-details">Maximale Flexibilität zum besten Gruppenpreis — für alle, die dran bleiben wollen.</p>
+              <a class="pc-cta" href="https://www.eversports.de/org/product/beeee5d0-a64b-43bd-8b5b-c9c918c93103?venueId=23056019-4c69-420f-9b4b-eb7e899ad9e0" target="_blank">20er-Karte sichern</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div><!-- /tab-geschlossen -->
+
+  </section>
+
+  <!-- EVERSPORTS WIDGET -->
+  <section class="widget-section">
+    <p class="widget-eyebrow">Direkt kaufen</p>
+    <h2 class="widget-heading">Alle Angebote auf einen Blick</h2>
+    <div data-eversports-widget-id="8d55a32f-78fb-45d1-bba4-3f7b5887dc42">
+      <!-- Füge das Skript nur einmal pro Seite ein. -->
+    </div>
+    <script type="module" src="https://widget-static.eversports.io/loader.js" async defer></script>
+  </section>
+
+  <!-- QUOTE -->
+  <div class="divider"></div>
+  <section class="quote-band">
+    <span class="quote-mark" aria-hidden="true">&ldquo;</span>
+    <div>
+      <p class="quote-text">Deine Gesundheit ist eine Investition, keine Ausgabe.</p>
+      <p class="quote-author">The Pilates Atelier</p>
+    </div>
+  </section>
+  <div class="divider"></div>
+
+  <!-- FOOTER -->
+  <footer class="footer-strip">
+    <p>© The Pilates Atelier · Schellingstrasse 30, 80799 München</p>
+    <div style="display:flex;gap:1.5rem;flex-wrap:wrap">
+      <a href="#">Impressum</a>
+      <a href="#">Datenschutz</a>
+      <a href="#">AGBs</a>
+    </div>
+  </footer>
+
+  <script>
+    const buttons = document.querySelectorAll('.tab-btn');
+    const panels  = document.querySelectorAll('.tab-panel');
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        buttons.forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected','false'); });
+        panels.forEach(p  => p.classList.remove('active'));
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected','true');
+        document.getElementById('tab-' + target).classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
